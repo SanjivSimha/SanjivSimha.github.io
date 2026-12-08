@@ -217,10 +217,17 @@
 
     .portrait {
       position: absolute; left: 50%; bottom: 0; width: 250px; height: 300px; margin-left: -125px; z-index: 2;
-      -webkit-mask-image: radial-gradient(70% 62% at 50% 38%, #000 52%, transparent 100%);
-              mask-image: radial-gradient(70% 62% at 50% 38%, #000 52%, transparent 100%);
+      /* two fades intersected: soft left/right edges and soft top/bottom edges */
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 96%);
+              mask-image:
+        linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 96%);
+      -webkit-mask-composite: source-in;
+              mask-composite: intersect;
     }
-    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 2%; }
 
     .hero h1 { position: relative; z-index: 3; }
 
@@ -497,7 +504,16 @@
           </p>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2">
+        <article class="card blue badge-card">
+          <span class="wash"></span>
+          <img class="cert-img" src="images/badges/palantir-ai-engineer.jpg" alt="Palantir Associate AI Engineer certificate issued to Sanjiv Simha"/>
+          <h3 class="relative">Palantir Associate AI Engineer</h3>
+          <p class="meta" style="margin-top:6px">Palantir Technologies<br/>Issued Nov 2026 · Expires Nov 2028</p>
+          <a class="verify" href="https://verify.skilljar.com/c/2mpfr7t3nh5r" target="_blank" rel="noopener">Verify on Skilljar
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 8.5l5-5M4 3.5h4.5V8"/></svg></a>
+        </article>
+
         <article class="card blue badge-card">
           <span class="wash"></span>
           <img class="cert-img" src="images/badges/palantir-foundry-aware.jpg" alt="Palantir Foundry Aware certificate issued to Sanjiv Simha"/>
