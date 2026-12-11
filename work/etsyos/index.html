@@ -65,7 +65,7 @@
       position: relative; z-index: 1; max-width: 1120px; margin: var(--s5) auto 0;
       background: rgba(248, 249, 251, .72);
       backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1);
-      border: 1px solid rgba(255, 255, 255, .9); border-bottom: 0; border-radius: 28px 28px 0 0;
+      border-radius: 28px 28px 0 0;
       box-shadow: var(--lift-2); overflow: hidden;
     }
     .rail { position: relative; z-index: 1; max-width: var(--rail); margin: 0 auto; padding: 0 var(--s3); }
@@ -85,16 +85,17 @@
     a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 
     /* ---------- Type ---------- */
-    .display { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
+    .display { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
     .h-hero { font-size: clamp(46px, 8.4vw, 78px); }
     .h-sec { font-size: clamp(34px, 5vw, 48px); }
     .script { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 19px; color: var(--slate); line-height: 1.2; display: block; }
     .lede { font-size: 17.5px; color: var(--slate); max-width: 560px; margin: var(--s3) auto 0; }
+    .lede, .prose p, .head p, .end p { text-wrap: pretty; }
     .prose p { font-size: 16px; color: #3B414C; max-width: 64ch; }
     .prose p + p { margin-top: var(--s2); }
     .note { font-size: 13px; color: var(--mute); line-height: 1.5; }
     h3.sub { font-size: 16px; font-weight: 600; line-height: 1.4; }
-    code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; background: #EEF2F8; padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 
     .chip {
       display: inline-flex; align-items: center; gap: .14em; padding: .02em .22em .06em .14em; margin: 0 .04em; border-radius: .26em;
@@ -112,7 +113,7 @@
     .head .script { margin-bottom: var(--s2); }
     .head p { margin: var(--s2) auto 0; max-width: 560px; color: var(--slate); font-size: 16.5px; }
 
-    .card { position: relative; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px rgba(227,231,238,.9), var(--lift-2); padding: var(--s3); }
+    .card { position: relative; border-radius: 22px; background: #fff; box-shadow: var(--lift-2); padding: var(--s3); }
     .card .wash { position: absolute; inset: 0 0 auto 0; height: 140px; border-radius: 22px 22px 0 0; pointer-events: none;
       background: radial-gradient(80% 100% at 15% 0%, rgba(201,220,242,.7), transparent 70%), radial-gradient(70% 100% at 90% 0%, rgba(246,220,203,.7), transparent 70%); }
     .card > *:not(.wash) { position: relative; }
@@ -120,7 +121,7 @@
 
     /* Hero figures */
     .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); text-align: left; margin-top: var(--s5); }
-    .figs div { padding-top: 12px; }
+    .figs div { padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,.6); box-shadow: var(--lift-1); }
     .figs b { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px, 4.4vw, 42px); letter-spacing: -0.03em; line-height: 1.05; white-space: nowrap; }
     .figs span { font-size: 13.5px; color: var(--slate); line-height: 1.4; display: block; margin-top: 4px; }
 
@@ -130,15 +131,15 @@
     svg text { font: 13px 'Geist', sans-serif; fill: var(--ink); }
 
     /* Daily bars */
-    .days { display: flex; align-items: flex-end; gap: 3px; height: 190px; border-bottom: 1px solid var(--ink); margin-top: 28px; }
+    .days { display: flex; align-items: flex-end; gap: 3px; height: 190px; margin-top: 28px; }
     .days div { flex: 1; background: var(--sys); border-radius: 2px 2px 0 0; position: relative; min-height: 1px; }
     .days .s { background: var(--ink); }
     .days div i { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font: 600 11.5px 'Geist', sans-serif; font-style: normal; margin-bottom: 2px; color: var(--slate); }
     .days .s i { color: var(--ink); }
     .dax { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--mute); margin-top: 6px; }
     .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
-    .split div { border-top: 3px solid var(--sys); padding-top: 10px; }
-    .split div + div { border-color: var(--ink); }
+    .split div::before { content: ""; display: block; width: 12px; height: 12px; border-radius: 4px; background: var(--sys); margin-bottom: 12px; }
+    .split div + div::before { background: var(--ink); }
     .split b { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -0.03em; }
 
     .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); align-items: start; }
@@ -164,24 +165,25 @@
     ol.line li.you::before { background: var(--ink); box-shadow: inset 0 0 0 4px var(--ink); }
 
     /* Skills table */
-    .skills { width: 100%; border-collapse: collapse; }
-    .skills td { padding: 14px 0; border-top: 1px solid var(--line); vertical-align: top; font-size: 15px; color: #3B414C; line-height: 1.6; }
-    .skills tr:first-child td { border-top: 0; padding-top: 0; }
-    .skills td:first-child { width: 11.5em; padding-right: var(--s2); }
+    .skills { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .skills td { padding: 14px 16px; vertical-align: top; font-size: 15px; color: #3B414C; line-height: 1.6; }
+    .skills tr:nth-child(odd) td { background: var(--paper); }
+    .skills td:first-child { width: 12.5em; border-radius: 12px 0 0 12px; }
+    .skills td:last-child { border-radius: 0 12px 12px 0; }
     .skills td:first-child code { font-size: 14px; color: var(--ink); }
 
     /* Grids of small cards */
     .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
     .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
-    .mini { border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px rgba(227,231,238,.9), var(--lift-1); padding: 20px; }
+    .mini { border-radius: 18px; background: #fff; box-shadow: var(--lift-1); padding: 20px; }
     .mini h3 { font-family: 'Instrument Serif', serif; font-size: 23px; line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 8px; }
     .mini p { font-size: 14.5px; color: #3B414C; line-height: 1.6; }
-    .mini .fx { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--ink); font-weight: 500; }
+    .mini .fx { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(111,143,186,.1); color: var(--ink); font-weight: 500; }
     .mini .fx::before { content: "Fix: "; color: var(--mute); font-weight: 400; }
 
     /* Countries & reviews */
     .bar { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 2.2em; gap: 10px; align-items: center; font-size: 14.5px; padding: 3px 0; }
-    .bar .t { height: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); border-radius: 999px; overflow: hidden; }
+    .bar .t { height: 12px; background: #EDF1F6; border-radius: 999px; overflow: hidden; }
     .bar .t span { display: block; height: 100%; background: var(--sys); border-radius: 999px; }
     .bar .t.us span { background: var(--ink); }
     .bar b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
@@ -189,10 +191,10 @@
     .stars i { width: 20px; height: 20px; border-radius: 6px; background: var(--sys); }
     .stars i.x { background: var(--warm); }
     blockquote { font-family: 'Instrument Serif', serif; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+    .stack > blockquote, .stack > blockquote + p { margin-top: var(--s3); }
     blockquote footer { font-family: 'Geist', sans-serif; font-size: 13px; color: var(--mute); margin-top: 8px; letter-spacing: 0; }
-    .rule { height: 1px; background: var(--line); }
 
-    .proof img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), var(--lift-1); }
+    .proof img { width: 100%; border-radius: 14px; box-shadow: var(--lift-1); }
 
     /* Ending */
     .end { border-radius: 28px; padding: var(--s4); color: #fff; background:
@@ -240,9 +242,9 @@
       .chart { height: 300px; }
       .days div i { display: none; }
       .days .pk i { display: block; }
-      .skills td { display: block; width: auto !important; padding: 0; border: 0; }
-      .skills tr { display: block; padding: 12px 0; border-top: 1px solid var(--line); }
-      .skills tr:first-child { border-top: 0; padding-top: 0; }
+      .skills td { display: block; width: auto !important; padding: 0; background: none !important; border-radius: 0 !important; }
+      .skills tr { display: block; padding: 12px 14px; border-radius: 12px; }
+      .skills tr:nth-child(odd) { background: var(--paper); }
       .skills td:first-child { margin-bottom: 4px; }
       .bar { grid-template-columns: 6.8em minmax(0, 1fr) 2em; }
     }
@@ -442,9 +444,7 @@
             <div class="stars" id="stars" role="img" aria-label="10 five-star reviews and 2 one-star reviews"></div>
             <p class="note">12 reviews: 10 five-star, 2 one-star.</p>
             <blockquote>“GORGEOUS earrings!! High quality materials &amp; craftsmanship...exactly as pictured/described.”<footer>Verified buyer, November 2026</footer></blockquote>
-            <div class="rule"></div>
             <blockquote>“looks alot more expensive than the cost would suggest”<footer>Verified buyer, November 2026</footer></blockquote>
-            <div class="rule"></div>
             <p style="font-size:14.5px;color:#3B414C;line-height:1.65"><b style="color:var(--ink)">The two 1-star reviews taught me the most.</b> One buyer found a listing's material description didn't match the item, so I began checking the supplier's stated materials before reusing wording on older listings. The other parcel stalled with the carrier; I opened a support ticket asking for a reship or refund.</p>
           </div>
         </div>
@@ -493,13 +493,9 @@
     var s = document.querySelector("#mo svg");
     function draw() {
       var W = s.clientWidth, H = s.clientHeight; if (!W) return;
-      var L = 30, R = 6, T = 34, B = 28, iw = W - L - R, ih = H - T - B, mx = 90, n = months.length, gap = W < 520 ? 6 : 12, w = iw / n;
+      var L = 6, R = 6, T = 34, B = 28, iw = W - L - R, ih = H - T - B, mx = 90, n = months.length, gap = W < 520 ? 6 : 12, w = iw / n;
       function y(v) { return T + ih - v / mx * ih; }
       var o = "";
-      [0, 25, 50, 75].forEach(function (v) {
-        o += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#E3E7EE"/>';
-        o += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" style="fill:#7D8591;font-size:12px">' + v + '</text>';
-      });
       months.forEach(function (m, i) {
         var x = L + i * w + gap / 2, bw = w - gap, hot = m[0] === "Nov", h = Math.max(T + ih - y(m[1]), m[1] ? 2 : 0);
         o += '<rect x="' + x + '" y="' + (T + ih - h) + '" width="' + bw + '" height="' + h + '" rx="4" fill="' + (hot ? "#15171C" : "#6F8FBA") + '"/>';
